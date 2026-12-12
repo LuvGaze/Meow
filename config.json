@@ -1,0 +1,36 @@
+{
+	"installed": false,
+	"repo": {
+		"owner": "",
+		"repo": "",
+		"branch": "main"
+	},
+	"maxSizeKB": 3072,
+	"imageRoute": "",
+	"siteUrl": "",
+	"adminUsername": "admin",
+	"adminPasswordHash": "",
+	"sessionDays": 7,
+	"cdns": [
+		{
+			"name": "jsDelivr",
+			"url": "https://cdn.jsdelivr.net/gh/{owner}/{repo}@{branch}/"
+		},
+		{
+			"name": "Statically",
+			"url": "https://cdn.statically.io/gh/{owner}/{repo}/{branch}/"
+		},
+		{
+			"name": "GitHub Raw",
+			"url": "https://raw.githubusercontent.com/{owner}/{repo}/{branch}/"
+		},
+		{
+			"name": "jsdmirror",
+			"url": "https://cdn.jsdmirror.com/gh/{owner}/{repo}@{branch}/{filePath}"
+		},
+		{
+			"name": "GH Proxy",
+			"url": "https://ghproxy.net/https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{filePath}"
+		}
+	]
+}
