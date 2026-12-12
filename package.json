@@ -1,0 +1,32 @@
+{
+  "name": "meow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "喵唔喵图床 - 基于 SvelteKit + GitHub 仓库的开源单人图床",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node start.mjs",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "spark-md5": "^3.0.2"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.2.12",
+    "@sveltejs/adapter-vercel": "^5.10.3",
+    "@sveltejs/kit": "2.5.28",
+    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.20.8",
+    "@types/spark-md5": "^3.0.4",
+    "svelte": "^4.2.19",
+    "svelte-check": "^3.8.6",
+    "tslib": "^2.8.1",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.14"
+  }
+}
