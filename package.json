@@ -17,7 +17,6 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^5.2.12",
-    "@sveltejs/adapter-vercel": "^5.10.3",
     "@sveltejs/kit": "2.5.28",
     "@sveltejs/vite-plugin-svelte": "^3.1.2",
     "@types/bcryptjs": "^2.4.6",
