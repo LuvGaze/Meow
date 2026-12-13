@@ -3,8 +3,6 @@ node_modules
 /build
 /.svelte-kit
 /dist
-/.vercel
-/.netlify
 *.tsbuildinfo
 
 # ---------- 环境变量与密钥 ----------
