@@ -2,13 +2,13 @@ import { json } from '@sveltejs/kit';
 import bcrypt from 'bcryptjs';
 import { DEFAULT_CDNS, loadConfig, saveConfig, type AppConfig } from '$lib/server/config';
 import { saveGithubToken } from '$lib/server/crypto';
-import { checkBranchExists, checkRepoAccess, getFile, putFile } from '$lib/server/github';
+import { checkBranchExists, checkRepoAccess } from '$lib/server/github';
 import { validateSettingsInput } from '$lib/server/images';
 import { assertSetupToken } from '$lib/server/setup';
 import { AppError, toErrorResponse } from '$lib/server/errors';
 import type { RequestHandler } from './$types';
 
-/** 第 4 步：写入配置、加密保存 Token、提交 config.json 到仓库，并关闭向导 */
+/** 第 4 步：校验仓库权限、加密保存 Token、写入本地配置并关闭向导 */
 export const POST: RequestHandler = async ({ request, url }) => {
 	try {
 		assertSetupToken(request);
@@ -76,17 +76,8 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			cdns: settings.cdns
 		};
 
-		// 先提交到仓库：失败时向导不结束，避免出现「本地已初始化但仓库无配置」的分裂状态
-		const remoteConfig = await getFile(token, { owner, repo, branch }, 'config.json');
-		await putFile(
-			token,
-			{ owner, repo, branch },
-			'config.json',
-			`${JSON.stringify(config, null, '\t')}\n`,
-			'chore: 初始化图床配置',
-			remoteConfig?.sha ?? null
-		);
-
+		// 配置只写本地 data/config.json（Docker 数据卷）：
+		// 存储仓库通常是公开的，不能把管理员凭据提交进去。
 		saveGithubToken(token);
 		saveConfig(config);
 
