@@ -5,11 +5,16 @@
 	import { derived } from 'svelte/store';
 	import { onMount } from 'svelte';
 	import { formatBytes } from '$lib/client/utils';
+	import NoticeModal from '$lib/components/NoticeModal.svelte';
 	import { hasActiveUploads, uploadMeta, uploadTasks } from '$lib/client/upload-store';
 
 	const pathname = derived(page, ($page) => $page.url.pathname);
 	const barePage = derived(pathname, ($path) => $path === '/login' || $path === '/setup');
 	const session = derived(page, ($page) => Boolean($page.data.session));
+	/** 站点公告：由 +layout.server.ts 注入，未登录时为 null */
+	const notice = derived(page, ($page) => $page.data.notice ?? null);
+	/** 手动查看公告（已读用户也能重新打开） */
+	let noticeOpen = false;
 
 	$: activeTasks = $uploadTasks.filter(
 		(item) => item.status === 'uploading' || item.status === 'pending'
@@ -93,6 +98,9 @@
 			</nav>
 
 			<div class="right">
+				{#if $notice}
+					<button class="btn sm ghost" on:click={() => (noticeOpen = true)}>公告</button>
+				{/if}
 				{#if $session}
 					<button class="btn sm ghost" on:click={logout} disabled={busy}>退出登录</button>
 				{/if}
@@ -103,6 +111,10 @@
 	<main>
 		<slot />
 	</main>
+
+	{#if $notice}
+		<NoticeModal notice={$notice} forceOpen={noticeOpen} on:closed={() => (noticeOpen = false)} />
+	{/if}
 
 	{#if $pathname !== '/upload' && ($uploadMeta.running || activeTasks.length > 0)}
 		<a class="upload-float" href="/upload" title="查看上传队列">
