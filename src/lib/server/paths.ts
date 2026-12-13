@@ -75,12 +75,8 @@ export function resolveImagePath(inputPath: string, originalName: string): strin
 	return [...directories, filename].join('/');
 }
 
-/** 按日期生成默认目录，例如 2026/12 */
-export function defaultDateDir(date = new Date()): string {
-	const year = date.getFullYear();
-	const month = `${date.getMonth() + 1}`.padStart(2, '0');
-	return `${year}/${month}`;
-}
+/** 未填写存储路径时的默认目录 */
+export const DEFAULT_UPLOAD_DIR = 'image';
 
 /** 文件名冲突时追加 -1、-2 后缀 */
 export function withSuffix(filePath: string, index: number): string {
