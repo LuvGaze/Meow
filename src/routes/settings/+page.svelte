@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import Toast from '$lib/components/Toast.svelte';
+	import VersionCard from '$lib/components/VersionCard.svelte';
 	import { createToasts } from '$lib/client/toast';
 	import type { PageData } from './$types';
 
@@ -103,10 +104,7 @@
 				errorMessage = result.error ?? '保存失败';
 				return;
 			}
-			toasts.ok('配置已保存，并已提交到仓库 config.json');
-			if (result.warning) {
-				toasts.error(result.warning);
-			}
+			toasts.ok('配置已保存（写入本地 data/config.json）');
 			await invalidateAll();
 		} catch (err) {
 			errorMessage = (err as Error).message;
@@ -155,7 +153,7 @@
 	<div class="page-head">
 		<div>
 			<h1>设置</h1>
-			<p class="sub">修改后立即生效，并自动 commit 回仓库的 config.json</p>
+			<p class="sub">修改后立即生效，只写入本机 data/config.json，不会提交到仓库</p>
 		</div>
 		<button class="btn primary" on:click={save} disabled={saving}>
 			{#if saving}<span class="spin"></span>{/if}
@@ -302,6 +300,8 @@
 			保存配置
 		</button>
 	</div>
+
+	<VersionCard />
 </div>
 
 <Toast items={$toasts} onDismiss={toasts.dismiss} />
