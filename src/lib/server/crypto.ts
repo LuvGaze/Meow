@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { IS_SERVERLESS, MASTER_KEY_PATH, SECRET_PATH, ensureDataDir } from './config';
+import { MASTER_KEY_PATH, SECRET_PATH, ensureDataDir } from './config';
 
 /**
  * 主密钥：优先使用环境变量 MASTER_KEY（Serverless 场景），
@@ -43,9 +43,6 @@ export function getMasterKey(): Buffer {
 	}
 
 	const generated = crypto.randomBytes(32);
-	if (IS_SERVERLESS) {
-		console.warn('[security] 检测到 Serverless 环境但未配置 MASTER_KEY：每次冷启动都会重新生成主密钥，登录态会失效、已保存的 Token 也无法解密，请在环境变量中固定 MASTER_KEY');
-	}
 	try {
 		ensureDataDir();
 		fs.writeFileSync(MASTER_KEY_PATH, generated.toString('hex'), { encoding: 'utf-8', mode: 0o600 });
@@ -55,7 +52,7 @@ export function getMasterKey(): Buffer {
 			/* ignore */
 		}
 	} catch {
-		console.warn('[security] 无法写入 data/master.key，主密钥仅保存在内存中，重启后 Token 需要重新配置（Serverless 请配置 MASTER_KEY 环境变量）');
+		console.warn('[security] 无法写入 data/master.key，主密钥仅保存在内存中，重启后 Token 需要重新配置');
 	}
 	keyCache = generated;
 	return keyCache;
