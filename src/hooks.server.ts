@@ -1,5 +1,5 @@
 import { error, json, redirect, type Handle } from '@sveltejs/kit';
-import { IS_SERVERLESS, loadConfig, refreshConfig } from '$lib/server/config';
+import { loadConfig } from '$lib/server/config';
 import { hasGithubToken } from '$lib/server/crypto';
 import { hasValidSession } from '$lib/server/session';
 
@@ -19,9 +19,7 @@ function isSameOrigin(event: Parameters<Handle>[0]['event']): boolean {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-	// Serverless（Vercel）下配置以仓库 config.json 为准，这里按 60 秒缓存刷新；
-	// Docker 等持久化环境直接读本地文件，行为不变。
-	const config = IS_SERVERLESS ? await refreshConfig() : loadConfig();
+	const config = loadConfig();
 	const { pathname } = event.url;
 	event.locals.config = config;
 
