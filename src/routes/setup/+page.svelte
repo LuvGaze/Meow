@@ -670,7 +670,7 @@
 			{:else}
 				<div class="step-head">
 					<h2>确认并完成初始化</h2>
-					<p class="muted">确认信息无误后点击「完成初始化」，配置将写入 config.json 并提交到仓库。</p>
+					<p class="muted">确认信息无误后点击「完成初始化」，配置只写入本机 data/config.json，不会提交到 GitHub 仓库。</p>
 				</div>
 
 				<div class="summary">
