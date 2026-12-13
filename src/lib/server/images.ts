@@ -18,7 +18,7 @@ import {
 } from './meta';
 import {
 	assertAllowedImage,
-	defaultDateDir,
+	DEFAULT_UPLOAD_DIR,
 	normalizeImageRoute,
 	resolveImagePath,
 	withSuffix
@@ -115,7 +115,7 @@ export async function uploadImage(input: UploadInput): Promise<UploadResult> {
 		}
 	}
 
-	const pathValue = input.pathInput.trim() || defaultDateDir();
+	const pathValue = input.pathInput.trim() || DEFAULT_UPLOAD_DIR;
 	const basePath = resolveImagePath(pathValue, file.name);
 
 	let target = basePath;
