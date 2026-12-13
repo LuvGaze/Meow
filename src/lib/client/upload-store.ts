@@ -32,7 +32,7 @@ export const uploadMeta = writable<{ running: boolean; conflict: boolean }>({
 });
 
 /** 自定义存储路径，跨页面保留 */
-export const uploadPath = writable('');
+export const uploadPath = writable('image');
 
 const fileMap = new Map<number, File>();
 let metaSha: string | null = null;
