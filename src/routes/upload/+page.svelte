@@ -179,7 +179,7 @@
 	<div class="options card">
 		<div class="field">
 			<span class="label">自定义存储路径（可选）</span>
-			<input type="text" bind:value={$uploadPath} placeholder="例如 assets/2026，留空则按 年/月 目录自动生成" />
+			<input type="text" bind:value={$uploadPath} placeholder="默认 image，可改成 assets/2026 等路径" />
 			<span class="hint">禁止使用 “..”，非法字符会被自动过滤；同名文件会自动追加 -1、-2 后缀。</span>
 		</div>
 		<div class="alert info">{data.hintText}</div>
